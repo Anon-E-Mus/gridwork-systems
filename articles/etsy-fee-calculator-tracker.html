@@ -163,17 +163,17 @@
 <div class="etsyfc-notes">
 <p><b>How it is worked out.</b> The transaction fee (6.5%) and, for UK shops, the regulatory operating fee (0.48%) are charged on the item price plus the shipping the buyer pays (gift wrap and personalization would also count, and the listing fee is charged per unit on multi-quantity sales). Payment processing &mdash; 3% + $0.25 (US) or 4% + &pound;0.20 (UK) &mdash; is charged on the order total <em>including</em> any sales tax the buyer paid, because that is the base Etsy uses. Etsy collects and remits US sales tax itself, so the tax is not part of your take-home: take-home is the item price plus shipping minus fees. The Offsite Ads fee is charged on the order amount before the ads fee. Etsy bills each fee separately; this calculator rounds each line to the cent, half up.</p>
 <p><b>No invented precision.</b> Whether an attributed order pays 15% or 12% depends on your shop's sales in any consecutive 365 days ($10,000 threshold) &mdash; the calculator cannot know that, so pick the row that matches your shop. The listing fee is always $0.20 USD; for UK shops the &pound;0.16 shown is an approximation and your bank's conversion rate applies. Etsy caps the Offsite Ads fee at $100 USD per order; for UK shops the cap in pounds depends on the exchange rate, so a very large attributed order may pay slightly less than shown. Etsy Ads (onsite budgets) and any currency-conversion charges are not included.</p>
-<p><b>Fees checked against Etsy's own help pages on 23 November 2026 (2026-11-23):</b>
+<p><b>Fees checked against Etsy's own help pages on 3 December 2026 (2026-12-03), first checked 23 November 2026:</b>
 <a href="https://help.etsy.com/hc/en-us/articles/360035902374-Etsy-Fee-Basics" rel="nofollow">Etsy Fee Basics</a> (listing $0.20; transaction 6.5%) &middot;
 <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" rel="nofollow">Payment Processing Fees</a> (US 3% + $0.25; UK 4% + &pound;0.20, on the total including shipping and applicable sales tax) &middot;
 <a href="https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee" rel="nofollow">Regulatory Operating Fee</a> (UK 0.48%; not charged to US sellers) &middot;
 <a href="https://help.etsy.com/hc/en-us/articles/360000338367-How-Etsy-s-Offsite-Ads-Work" rel="nofollow">How Etsy's Offsite Ads Work</a> (15% / 12%, $100 cap) &middot;
-<a href="https://help.etsy.com/hc/en-us/articles/360000343968-How-US-State-Sales-Tax-and-Fees-Applies-to-Etsy-Orders" rel="nofollow">How US State Sales Tax Applies to Etsy Orders</a> (Etsy collects and remits US sales tax). All fetched 23 November 2026 (2026-11-23).</p>
+<a href="https://help.etsy.com/hc/en-us/articles/360000343968-How-US-State-Sales-Tax-and-Fees-Applies-to-Etsy-Orders" rel="nofollow">How US State Sales Tax Applies to Etsy Orders</a> (Etsy collects and remits US sales tax). All fetched 3 December 2026 (2026-12-03), first checked 23 November 2026.</p>
 </div>
 </div>
 <script id="etsy-fee-calc">
 // Etsy fee calculator - Gridwork Systems. Vanilla JavaScript, no libraries, no network calls.
-// Rates verified against Etsy's own Help Centre pages on 2026-11-23.
+// Rates verified against Etsy's own Help Centre pages on 2026-11-23, re-verified unchanged 2026-12-03.
 function etsyfcToCents(v){
   var n;
   if (typeof v === 'number') n = v;
@@ -223,7 +223,7 @@ function calculateFees(input){
   var totalC = listingC + transC + procC + regC + adsC;
   // Etsy calculates, collects and remits US sales tax itself, so the tax is never paid out to the
   // seller: it counts in the processing base but not in take-home (Etsy Help, "How US State Sales
-  // Tax and Fees Applies to Etsy Orders", read 2026-11-23).
+  // Tax and Fees Applies to Etsy Orders", read 2026-11-23; all five pages re-fetched 2026-12-03 and every rate was unchanged).
   var takeC = baseC - totalC;
   var rate = baseC > 0 ? Math.round(totalC * 10000 / baseC) / 100 : 0;
   var matRaw = input.materials;
